@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Slim Mejdi | Full Stack Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0e27;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+        
+        .cv-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0f1729 0%, #1a1f3a 50%, #0f1729 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Effet de grille high-tech en arrière-plan */
+        .cv-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Lignes de scan futuristes */
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.5), transparent);
+            animation: scan 8s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, rgba(0, 100, 255, 0.15) 0%, rgba(0, 255, 255, 0.15) 100%);
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #00ffff, #0066ff, #00ffff) 1;
+            padding: 40px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: borderGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .name-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffff 0%, #0066ff 50%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 11px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.6);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .contact-label {
+            display: block;
+            color: #00ffff;
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .sidebar {
+            background: rgba(0, 30, 60, 0.3);
+            border-right: 2px solid rgba(0, 255, 255, 0.3);
+            padding: 30px 25px;
+            position: relative;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #00ffff, transparent);
+            animation: sidebarLine 3s linear infinite;
+        }
+        
+        @keyframes sidebarLine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .content {
+            padding: 35px 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, #00ffff, transparent) 1;
+            position: relative;
+        }
+        
+        .section-title::before {
+            content: '▸';
+            margin-right: 10px;
+            color: #0066ff;
+        }
+        
+        .sidebar .section-title {
+            font-size: 13px;
+        }
+        
+        /* Skills avec barres de progression futuristes */
+        .skill-category {
+            margin-bottom: 18px;
+        }
+        
+        .skill-category h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .skill-tag {
+            background: rgba(0, 100, 255, 0.15);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            color: #00ffff;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(0, 100, 255, 0.3);
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .skill-tag:hover::before {
+            left: 100%;
+        }
+        
+        /* Langues */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 3px solid #00ffff;
+            font-size: 11px;
+        }
+        
+        .language-item span:first-child {
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        
+        .level {
+            color: #00ffff;
+            font-weight: 500;
+            font-size: 10px;
+        }
+        
+        /* Hobbies */
+        .interests-list {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+        
+        /* Profile */
+        .profile-text {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #d0d0d0;
+            text-align: justify;
+            padding: 15px;
+            background: rgba(0, 255, 255, 0.03);
+            border-left: 3px solid #0066ff;
+            border-radius: 5px;
+        }
+        
+        /* Experience items */
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 100, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .experience-item:hover {
+            background: rgba(0, 100, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #00ffff, #0066ff);
+        }
+        
+        .job-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: #00ffff;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .company {
+            font-weight: 600;
+            color: #0066ff;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .duration {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 12px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .description {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #c0c0c0;
+        }
+        
+        .description ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        
+        .description li {
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 5px;
+        }
+        
+        .description li::marker {
+            color: #00ffff;
+        }
+        
+        .description strong {
+            color: #00ffff;
+            font-weight: 600;
+        }
+        
+        a {
+            color: #00ffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: #0066ff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Éléments décoratifs high-tech */
+        .tech-corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .tech-corner.top-left {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .tech-corner.top-right {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .tech-corner.bottom-left {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .tech-corner.bottom-right {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                background: white;
+            }
+            
+            .scan-line {
+                display: none;
+            }
+            
+            .name, .section-title, .job-title {
+                color: #0066ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .experience-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="scan-line"></div>
+        <div class="tech-corner top-left"></div>
+        <div class="tech-corner top-right"></div>
+        <div class="tech-corner bottom-left"></div>
+        <div class="tech-corner bottom-right"></div>
+        
+        <header class="header">
+            <div class="name-container">
+                <h1 class="name">Slim Mejdi</h1>
+                <div class="title">Full Stack Developer</div>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <div>Canada (Prêt à déménager)</div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <div><a href="mailto:medjisolim@gmail.com">medjisolim@gmail.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Phone</span>
+                    <div>+1 (343) 545-4454</div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">LinkedIn</span>
+                    <div><a href="https://linkedin.com/in/slim-mejdi" target="_blank">linkedin.com/in/slim-mejdi</a></div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">GitHub</span>
+                    <div><a href="https://github.com/slimibi" target="_blank">github.com/slimibi</a></div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Portfolio</span>
+                    <div><a href="https://slimmejdi.com" target="_blank">slimmejdi.com</a></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="section">
+                    <h2 class="section-title">Compétences</h2>
+                    
+                    <div class="skill-category">
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">Framer Motion</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">C#</span>
+                            <span class="skill-tag">.NET</span>
+                            <span class="skill-tag">Python</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Database</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Tools & DevOps</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Vercel</span>
+                            <span class="skill-tag">Google Analytics</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Mobile & Methods</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React Native</span>
+                            <span class="skill-tag">Agile/Scrum</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Unit Testing</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Langues</h2>
+                    <div class="language-item">
+                        <span>Français</span>
+                        <span class="level">Natif</span>
+                    </div>
+                    <div class="language-item">
+                        <span>Anglais</span>
+                        <span class="level">Courant (Technique)</span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Hobbies</h2>
+                    <div class="interests-list">
+                        Randonnée • Dessin • Course • Jeux Vidéo • Programmation • Intelligence Artificielle
+                    </div>
+                </section>
+            </aside>
+
+            <main class="content">
+                <section class="section">
+                    <h2 class="section-title">Profil</h2>
+                    <p class="profile-text">
+                        Développeur Full Stack passionné avec 5 ans de formation académique en développement logiciel et une expérience professionnelle pratique. Fort intérêt pour l'intelligence artificielle et l'exploration de son potentiel pour résoudre des problèmes complexes et améliorer les solutions techniques. Compétent dans plusieurs langages de programmation avec une préférence pour le C pour ses performances, son contrôle et ses capacités bas niveau. Originaire de France, actuellement au Canada avec un visa Vacances-Travail, à la recherche de nouvelles opportunités pour appliquer et développer mes compétences dans un environnement professionnel. <strong>Prêt à déménager pour l'opportunité idéale.</strong> Bilingue français-anglais, avec une expérience en gestion d'équipe, supervision de projets et développement centré sur le client.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Expérience Professionnelle</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Développeur Full Stack</div>
+                        <div class="company">Miketz - Paris, France</div>
+                        <div class="duration">Septembre 2023 - Mai 2024</div>
+                        <div class="description">
+                            <ul>
+                                <li>Développement d'une plateforme sécurisée de prise de rendez-vous médicaux utilisant React et Node.js</li>
+                                <li>Implémentation de l'authentification JWT et du chiffrement des données patients selon les normes de santé</li>
+                                <li>Collaboration étroite avec 5 médecins pour adapter les fonctionnalités aux besoins médicaux réels</li>
+                                <li>Réduction de 40% du temps de prise de rendez-vous grâce à une interface optimisée</li>
+                                <li><strong>Technologies:</strong> React, Node.js, Express, PostgreSQL, JWT, AWS</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Développeur Full Stack & Tech Lead</div>
+                        <div class="company">Khasemirani - Paris, France</div>
+                        <div class="duration">Août 2022 - Mars 2023</div>
+                        <div class="description">
+                            <ul>
+                                <li>Recrutement et gestion d'une équipe de 3 développeurs pour des projets web</li>
+                                <li>Conception et développement d'un tableau de bord analytique avec intégration Google Analytics</li>
+                                <li>Supervision de la planification et de l'exécution de 4 projets simultanés</li>
+                                <li>Mentorat de 2 développeurs juniors sur les meilleures pratiques et l'architecture</li>
+                                <li><strong>Technologies:</strong> React, PHP, MySQL, Google Analytics API, Git</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Technicien Informatique Stagiaire</div>
+                        <div class="company">Gail Stone - Massy, France</div>
+                        <div class="duration">Septembre 2018 - Septembre 2019</div>
+                        <div class="description">
+                            <ul>
+                                <li>Maintenance et remplacement de matériel informatique</li>
+                                <li>Configuration de systèmes PC/Mac selon les spécifications clients</li>
+                                <li>Support technique et service client</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Formation & Certifications</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Bachelor en Développement Logiciel</div>
+                        <div class="company">EPITECH - Paris, France</div>
+                        <div class="duration">Septembre 2020 - Juillet 2023</div>
+                        <div class="description">
+                            Spécialisation en développement web et gestion de projet. Réalisation de 2 projets d'équipe en entreprise utilisant la méthodologie Agile. Programme complet couvrant la gestion de projet, le lean marketing, l'innovation en équipe et la communication (EN/FR), plus des projets d'entreprise en direct.
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Certification Tosa PHP - Niveau Expert (800/1000)</div>
+                        <div class="company">3W Academy - Paris, France</div>
+                        <div class="duration">Juin 2024</div>
+                        <div class="description">
+                            Certification avancée démontrant une maîtrise de niveau expert en développement PHP, incluant la programmation orientée objet avancée, la sécurité des applications web, l'utilisation de frameworks et les meilleures pratiques.
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Projets Clés</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Foodie Finder - Application de Découverte de Restaurants</div>
+                        <div class="duration">Projet Personnel - 2024</div>
+                        <div class="description">
+                            Application Full Stack MERN (MongoDB, Express, React, Node.js) pour découvrir des restaurants locaux.
+                            <ul>
+                                <li>Implémentation de l'authentification JWT et de la recherche basée sur la géolocalisation</li>
+                                <li>Interface responsive avec Tailwind CSS et animations Framer Motion</li>
+                                <li>Déploiement cloud sur Vercel avec pipeline CI/CD</li>
+                                <li><strong>GitHub:</strong> <a href="https://github.com/slimibi" target="_blank">github.com/slimibi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Tableau de Bord d'Analyse Marketing</div>
+                        <div class="duration">Projet Professionnel - 2022-2023</div>
+                        <div class="description">
+                            Tableau de bord web pour l'analyse de campagnes marketing avec intégration complète de l'API Google Analytics. Visualisation de données en temps réel avec graphiques interactifs.
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Plateforme de Rendez-vous Médicaux</div>
+                        <div class="duration">Projet Professionnel - 2023-2024</div>
+                        <div class="description">
+                            Plateforme complète de planification de rendez-vous médicaux et de gestion des patients développée en collaboration avec des professionnels de santé, axée sur la conformité, la sécurité des données et la conception centrée sur l'utilisateur.
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
